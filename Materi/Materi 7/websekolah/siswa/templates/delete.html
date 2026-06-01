@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    Hapus Siswa
+{% endblock %}
+
+{% block content %}
+<div class="max-w-6xl mx-auto  p-6">
+
+    <!-- Alert -->
+    <div class="bg-red-50 border border-red-200 rounded-lg p-4 mb-5">
+        <h2 class="text-red-700 font-bold text-sm">
+            Apakah Anda yakin ingin menghapus data ini?
+        </h2>
+        <p class="text-red-600 text-sm font-semibold mt-1">
+            Data yang sudah dihapus tidak dapat dikembalikan.
+        </p>
+    </div>
+
+    <!-- Data Siswa -->
+    <div class="bg-gray-50 border border-gray-200 rounded-lg p-4 mb-5">
+        <h3 class="text-xl font-bold text-gray-800">
+            {{ siswa.nama }}
+        </h3>
+
+        <p class="text-gray-600 text-sm">
+            Umur: {{ siswa.umur }}
+        </p>
+
+        <p class="text-gray-600 text-sm">
+            Tanggal Lahir: {{ siswa.tgl_lahir|date:"d-m-Y" }}
+        </p>
+    </div>
+
+    <!-- Tombol -->
+    <form method="post" class="flex gap-2">
+        {% csrf_token %}
+
+        <button
+            type="submit"
+            class="px-4 py-2 bg-red-600 text-white text-sm font-medium rounded hover:bg-red-700"
+        >
+            Ya, Hapus
+        </button>
+
+        <a
+            href="{% url 'siswa_list' %}"
+            class="px-4 py-2 bg-gray-200 text-gray-700 text-sm font-medium rounded hover:bg-gray-300"
+        >
+            Batal
+        </a>
+    </form>
+
+</div>
+{% endblock %}

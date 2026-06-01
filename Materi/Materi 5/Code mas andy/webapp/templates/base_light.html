@@ -1,0 +1,30 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}Nexus Portal - Light{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'light.css' %}" />
+    {% block extra_css %}{% endblock %}
+  </head>
+  <body>
+    <nav class="global-nav">
+      <a href="/game/home/">🏠 Home</a>
+      <a href="/game/moba/">⚔️ MLBB</a>
+      <a href="/game/dota/">🛡️ Dota 2</a>
+      <a href="/game/genshin/">✨ Genshin</a>
+    </nav>
+
+    <main class="main-content">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer class="global-footer">
+      ☀️ Light Mode Edition | Built by 10th Grade Students
+    </footer>
+
+    {% block extra_js %}{% endblock %}
+  </body>
+</html>
